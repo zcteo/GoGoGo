@@ -93,5 +93,11 @@ public class FragmentSettings extends PreferenceFragmentCompat {
 
         EditTextPreference pfLonOffset = findPreference("setting_lon_max_offset");
         setupDecimalEditTextPreference(pfLonOffset);
+
+        EditTextPreference baiduAk = findPreference("setting_baidu_ak");
+        if (baiduAk != null) {
+            baiduAk.setSummaryProvider((Preference.SummaryProvider<EditTextPreference>) pref ->
+                    getResources().getString(R.string.setting_current_value) + pref.getText());
+        }
     }
 }

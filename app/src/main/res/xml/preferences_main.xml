@@ -104,8 +104,13 @@
 
     <PreferenceCategory
         app:title="@string/setting_group_sys"
-        app:isPreferenceVisible="false"
         app:iconSpaceReserved="false">
+        <EditTextPreference
+            app:key="setting_baidu_ak"
+            app:title="百度地图开发者 AK"
+            app:defaultValue="i9OkA1Wq5bCkcoVNk2KOPfHO4HuzBIQe"
+            app:summary="i9OkA1Wq5bCkcoVNk2KOPfHO4HuzBIQe"
+            app:iconSpaceReserved="false"/>
 
         <Preference
             app:key="setting_startup_num"

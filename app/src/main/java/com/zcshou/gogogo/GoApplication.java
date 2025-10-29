@@ -1,12 +1,14 @@
 package com.zcshou.gogogo;
 
 import android.app.Application;
+import android.content.SharedPreferences;
+import androidx.preference.PreferenceManager;
 
 import com.baidu.location.LocationClient;
 import com.baidu.mapapi.CoordType;
 import com.baidu.mapapi.SDKInitializer;
-
 import com.baidu.mapapi.common.BaiduMapSDKException;
+
 import com.elvishew.xlog.LogConfiguration;
 import com.elvishew.xlog.LogLevel;
 import com.elvishew.xlog.XLog;
@@ -36,6 +38,9 @@ public class GoApplication extends Application {
         LocationClient.setAgreePrivacy(true);
 
         try {
+            SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(this);
+            String ak = sp.getString("setting_baidu_ak","i9OkA1Wq5bCkcoVNk2KOPfHO4HuzBIQe");
+            SDKInitializer.setApiKey(ak);
             // 在使用 SDK 各组间之前初始化 context 信息，传入 ApplicationContext
             SDKInitializer.initialize(this);
             SDKInitializer.setCoordType(CoordType.BD09LL);
